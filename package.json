@@ -1,0 +1,98 @@
+{
+  "name": "ash-trans",
+  "displayName": "Ash-Trans",
+  "description": "划词翻译卡片：词典释义、双语例句、词组搭配、同近义词、变形词与语音朗读。",
+  "icon": "media/icon.png",
+  "version": "0.0.1",
+  "publisher": "ash-trans",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IceSu1ka/ash-trans.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ash-trans.translateSelection",
+        "title": "翻译选中文本",
+        "category": "Ash-Trans"
+      },
+      {
+        "command": "ash-trans.closePanel",
+        "title": "关闭翻译卡片",
+        "category": "Ash-Trans"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "ash-trans.translateSelection",
+        "key": "alt+t",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Ash-Trans",
+      "properties": {
+        "ash-trans.targetLanguage": {
+          "type": "string",
+          "default": "zh",
+          "enum": [
+            "zh",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt",
+            "ru",
+            "it",
+            "id",
+            "ms",
+            "vi",
+            "ar",
+            "tr"
+          ],
+          "enumDescriptions": [
+            "中文",
+            "英语",
+            "日语",
+            "韩语",
+            "法语",
+            "德语",
+            "西班牙语",
+            "葡萄牙语",
+            "俄语",
+            "意大利语",
+            "印尼语",
+            "马来语",
+            "越南语",
+            "阿拉伯语",
+            "土耳其语"
+          ],
+          "markdownDescription": "译文的目标语言。当源语言与目标语言相同时自动切换：中文 ↔ 英文；其余语言切换为中文。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "vscode:prepublish": "node esbuild.mjs --production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.85.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
